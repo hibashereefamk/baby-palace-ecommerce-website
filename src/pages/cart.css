@@ -1,0 +1,160 @@
+.carts {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+  
+}
+
+.carts h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #333;
+}
+
+.carts-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.carts-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+  
+}
+
+.carts-list:hover {
+  transform: scale(1.02);
+}
+
+.carts-list-img-txt {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.fav-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+}
+
+.carts-list-img-txt h4 {
+  font-size: 18px;
+  color: #333;
+  margin: 0;
+}
+
+.carts-list-img-txt p {
+  font-size: 16px;
+  color: #555;
+  margin: 4px ;
+}
+
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-controls button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+
+}
+
+.quantity-controls button:hover {
+  background: #0056b3;
+}
+
+.quantity-controls span {
+  font-size: 18px;
+  font-weight: bold;
+  min-width: 30px;
+  text-align: center;
+}
+
+
+.carts-list-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.buys,
+.cancels {
+  padding: 8px 15px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+ 
+}
+
+.buys {
+  background: #28a745;
+  color: white;
+}
+
+.buys:hover {
+  background: #28a042;
+}
+
+.cancels {
+  background: #dc3545;
+  color: white;
+}
+
+.cancels:hover {
+  background: #b02a37;
+}
+
+.cart-summary {
+  text-align: right;
+  margin-top: 20px;
+}
+
+.cart-summary h3 {
+  font-size: 22px;
+  color: #222;
+}
+
+.cart-summary .buys {
+  padding: 10px 20px;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+
+@media (max-width: 768px) {
+  .carts-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .carts-list-btn {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .cart-summary {
+    text-align: center;
+  }
+}
