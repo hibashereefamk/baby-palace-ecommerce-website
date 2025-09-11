@@ -1,0 +1,93 @@
+
+body{
+ 
+font-family: "Poppins", sans-serif;
+  background:#f5d1d1;
+
+}
+.body{
+  display: flex;
+  text-align: center;
+  margin-top: 100px;
+  justify-content: center;
+  width: 100vw;
+ 
+}
+
+.container {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+  width: 400px;
+  animation: fadein 0.8s ease;
+}
+
+.container h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+
+.container input {
+  width: 90%;
+  padding: 12px ;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+  outline: none;
+}
+
+.container input:focus {
+  border-color: rgb(243, 197, 204);
+  box-shadow: 0 0 5px rgb(241, 198, 205);
+}
+
+
+.container button {
+  width: 100%;
+  padding: 12px;
+  background: rgb(226, 75, 100);
+  color: white;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.container button:hover {
+  background: rgb(248, 35, 70);
+}
+
+.container p {
+  color: red;
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.container a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: bold;
+ 
+}
+
+.container a:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+
+@keyframes fadein {
+  from {
+    
+    transform: translateY(-20px);
+  }
+  to {
+  
+    transform: translateY(0);
+  }
+} 
