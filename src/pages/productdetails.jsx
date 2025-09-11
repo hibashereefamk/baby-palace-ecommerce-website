@@ -1,14 +1,15 @@
-import  { useEffect, useState } from "react";
+import  { useContext, useEffect, useState } from "react";
 import { useParams, NavLink } from "react-router-dom";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { CartContext } from "../components/Cartprovider";
 
 function ProductDetails() {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [user, setUser] = useState(JSON.parse(localStorage.getItem("user"))); 
-
+  const {updateCartCount}=useContext(CartContext);
   
   useEffect(() => {
     axios.get(`http://localhost:3001/products/${id}`)
@@ -50,8 +51,10 @@ function ProductDetails() {
       .then(() => {
         setUser(updatedUser);
         localStorage.setItem("user", JSON.stringify(updatedUser));
+         updateCartCount();
       })
       .catch((err) => console.error(err));
+     
   };
 
   if (!product) {

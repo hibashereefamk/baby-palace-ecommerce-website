@@ -1,26 +1,17 @@
 import { Link } from "react-router-dom";
 import { Heart, ShoppingCart, LogIn, Home, Info, Package,ShoppingBag } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useContext } from "react";
+import { CartContext } from "../components/Cartprovider";
 
 function Navbar() {
-  const [cartCount, setCartCount] = useState(0);
+  const {cartcounter}=useContext(CartContext);
+  
 const user = JSON.parse(localStorage.getItem("user"));
   
-  const updateCartCount = () => {
-    const cart = user?.cart || [];
-    setCartCount(cart.length);
-  };
-
-  useEffect(() => {
-    updateCartCount();
-    window.addEventListener("cartUpdated", updateCartCount);
-
-    return () => {
-      window.removeEventListener("cartUpdated", updateCartCount);
-    };
-}, [{cartCount}]);
+  
 
   return (
+    
     <div
       className="navbar"
       style={{
@@ -29,7 +20,11 @@ const user = JSON.parse(localStorage.getItem("user"));
         alignItems: "center",
         padding: "10px 30px",
         backgroundColor: "white",
-        boxShadow: "0 2px 5px rgba(0,0,0,0.1)"
+        boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
+        width:"1270px",
+        position:"fixed",
+        zIndex:10,
+        marginTop:-8
       }}
     >
       
@@ -66,7 +61,7 @@ const user = JSON.parse(localStorage.getItem("user"));
         
         <Link to="/cart" style={linkStyle} className="cart-icon">
           <ShoppingCart size={18} />
-          {cartCount > 0 && (
+          {cartcounter > 0 && (
             <span
               style={{
                 background: "red",
@@ -77,7 +72,7 @@ const user = JSON.parse(localStorage.getItem("user"));
                 fontWeight: "bold",
               }}
             >
-              {cartCount}
+              {cartcounter}
             </span>
           )}
         </Link>
@@ -99,6 +94,7 @@ const user = JSON.parse(localStorage.getItem("user"));
         </div>
       </div>
     </div>
+    
   );
 }
 

@@ -12,7 +12,7 @@ import { Navigate } from "react-router-dom";
 import ProductDetails from "./pages/productdetails";
 import Buy from "./pages/Buy";
 import Order from "./pages/order";
-import Footer from "./pages/Footer";
+import CartProvider from "./components/Cartprovider";
 
 function App() {
   const ConditionalNavbar=()=>{
@@ -24,19 +24,14 @@ function App() {
     }
 
   }
-  const Conditionalfooter=()=>{
-    const location=useLocation();
-    if(location.pathname==='/login'||location.pathname==="/register"){
-      return null;
-    }else{
-      return <Footer/>
-    }
+  
 
-  }
+ 
   return (
     <div>
       
       <BrowserRouter>
+      <CartProvider>
     <ConditionalNavbar />
     <Routes>
       <Route path="/" element={<Home/>}/>
@@ -53,7 +48,7 @@ function App() {
       <Route path="*" element={<Navigate to={"/login"}/>}/>
      
     </Routes>
-    <Conditionalfooter/>
+    </CartProvider>
     </BrowserRouter>
     
     </div>

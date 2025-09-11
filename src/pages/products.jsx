@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { Heart } from "lucide-react";
 import "./Products.css";
+import { useLocation } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -11,6 +12,12 @@ function Products() {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [sortOrder, setSortOrder] = useState("");
+  const location= useLocation();
+  useEffect(()=>{
+    if(location.state?.category){
+      setSelectedCategory(location.state.category.toLowerCase())
+    }
+  },[location.state])
 
   const [user, setUser] = useState(JSON.parse(localStorage.getItem("user")));
 
